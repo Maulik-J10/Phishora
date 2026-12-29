@@ -1,125 +1,761 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phishora — Stop Phishing Before It Lands</title>
+  <title>Phishora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
-  <div class="site-shell">
-    <!-- Minimal navigation -->
-    <header class="nav" role="banner">
-      <a class="brand" href="#top" aria-label="Phishora home">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M12 2.25 4.5 5.6v5.95c0 4.86 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.84 7.5-10.7V5.6L12 2.25Z"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linejoin="round"
-          />
-          <path
-            d="m8.7 12.1 2.2 2.2 4.4-4.55"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <span class="brand-name">PHISHORA</span>
-      </a>
+  <header class="navbar" role="banner">
+    <a class="nav-logo" href="#hero" aria-label="Phishora home">
+      <img src="assets/phishora-logo.png" alt="Phishora logo" width="224" height="257" decoding="async"
+        fetchpriority="high" />
+    </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#overview">Overview</a>
-        <a href="#engine">Engine</a>
-        <a href="#docs">Docs</a>
-      </nav>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#workflow">Workflow</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#about">About</a>
+    </nav>
 
-      <a class="nav-cta" href="#start">Get Started</a>
-    </header>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme"
+      aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+    </button>
+  </header>
 
-    <!-- Hero Section -->
-    <main id="top" class="hero" aria-label="Phishora Hero">
-      <!-- Dedicated full-bleed GPU-friendly Canvas -->
-      <canvas id="ascii-canvas" aria-hidden="true"></canvas>
+  <section id="hero" class="hero" aria-label="Hero">
+    <canvas id="ascii-canvas"></canvas>
 
-      <!-- Lightweight static atmosphere overlays (CSS only, zero JS cost) -->
-      <div class="hero-vignette" aria-hidden="true"></div>
-      <div class="hero-scanlines" aria-hidden="true"></div>
+    <h1 id="hero-headline" class="hero-headline" aria-label="SEE THE THREAT. BEFORE IT STRIKES.">
+      <span class="headline-line line-white" data-text="SEE THE THREAT."></span>
+      <span class="headline-line line-green" data-text="BEFORE IT STRIKES."></span>
+    </h1>
+  </section>
 
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="shield-status">SHIELD INITIALIZING...</span>
-          </div>
+  <section id="workflow" class="how-it-works" aria-labelledby="workflow-title">
+    <div class="hiw-inner">
+      <header class="hiw-header">
+        <h2 id="workflow-title" class="hiw-title">Workflow</h2>
+      </header>
 
-          <h1 class="hero-title">
-            Zero-trust defense<br />
-            <span class="hero-title-accent">against phishing.</span>
-          </h1>
+      <div class="sticky-stage">
+        <div class="flow-line" aria-hidden="true"></div>
 
-          <p class="hero-subtitle">
-            Phishora continuously analyzes domains, links, and payloads in real
-            time—forming an adaptive shield around every click before a threat
-            ever reaches your users.
-          </p>
+        <div class="sticky-grid">
+          <!-- 1: Left -->
+          <article class="sticky-note note-1 side-left">
+            <svg class="corner-clip" viewBox="0 0 40 64" fill="none" aria-hidden="true">
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20" stroke="#2c3531"
+                stroke-width="3.6" stroke-linecap="round" />
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20"
+                stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
 
-          <div class="hero-actions">
-            <button id="replay-btn" class="btn btn-primary" type="button">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path
-                  d="M4.2 10a5.8 5.8 0 1 0 1.7-4.1L4 7.7"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M4 4.1v3.6h3.6"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              Replay Formation
-            </button>
-            <a class="btn btn-secondary" href="#engine">Explore Engine</a>
-          </div>
-
-          <div class="hero-metrics" aria-label="Key telemetry">
-            <div class="metric">
-              <span class="metric-value">99.94%</span>
-              <span class="metric-label">Detection Rate</span>
+            <div class="note-top">
+              <span class="note-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </span>
             </div>
-            <div class="metric-divider" aria-hidden="true"></div>
-            <div class="metric">
-              <span class="metric-value">&lt; 18ms</span>
-              <span class="metric-label">Link Analysis</span>
-            </div>
-            <div class="metric-divider" aria-hidden="true"></div>
-            <div class="metric">
-              <span class="metric-value">24 / 7</span>
-              <span class="metric-label">Active Shield</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Clean open focal area so the ASCII shield shines unobstructed -->
-        <div class="hero-stage" aria-hidden="true">
-          <div class="shield-glow"></div>
+            <div class="note-content">
+              <h3 class="note-title">1. Submit &amp; Capture</h3>
+              <p class="note-body">
+                Upload a suspicious message, screenshot, email, website link, or other digital content.
+                <span class="hl-phrase hl-serif">Scam's Vision</span> securely captures the submitted information and
+                prepares it for <span class="hl-phrase">detailed
+                  security analysis</span>. It strips away hidden formatting, extracts embedded URLs and sender
+                metadata, and isolates every artifact in a safe environment so nothing executes while
+                your content is queued for inspection.
+              </p>
+              <div class="note-footer" aria-hidden="true">
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2: Right -->
+          <article class="sticky-note note-2 side-right">
+            <svg class="corner-clip" viewBox="0 0 40 64" fill="none" aria-hidden="true">
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20" stroke="#2c3531"
+                stroke-width="3.6" stroke-linecap="round" />
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20"
+                stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+
+            <div class="note-top">
+              <span class="note-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 12l4.5-4.5" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="note-content">
+              <h3 class="note-title">2. Intelligent Scam Detection</h3>
+              <p class="note-body">
+                The system carefully examines the content by evaluating <span class="hl-phrase">language
+                  patterns</span>, suspicious
+                behavior, fraudulent indicators, deceptive techniques, and security signals to identify
+                whether it appears genuine or potentially fraudulent. Multi-layer checks cross-reference
+                impersonation cues, urgency tactics, spoofed domains, and redirect chains to catch even
+                <span class="hl-phrase">subtle phishing attempts</span> engineered to look authentic.
+              </p>
+              <div class="note-footer" aria-hidden="true">
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3: Left -->
+          <article class="sticky-note note-3 side-left">
+            <svg class="corner-clip" viewBox="0 0 40 64" fill="none" aria-hidden="true">
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20" stroke="#2c3531"
+                stroke-width="3.6" stroke-linecap="round" />
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20"
+                stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+
+            <div class="note-top">
+              <span class="note-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                  <path d="M11 8v6M8 11h6" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="note-content">
+              <h3 class="note-title">3. Interactive Analysis</h3>
+              <p class="note-body">
+                Users receive a clear and easy-to-understand explanation showing why the content was
+                classified as safe or suspicious. They can review the <span class="hl-phrase">detected warning
+                  signs</span> and
+                understand the potential risks before taking any action. Highlighted clues break down
+                manipulative wording, risky links, and sender mismatches in plain language so anyone
+                can spot the <span class="hl-phrase">exact red flags</span> at a glance.
+              </p>
+              <div class="note-footer" aria-hidden="true">
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4: Right -->
+          <article class="sticky-note note-4 side-right">
+            <svg class="corner-clip" viewBox="0 0 40 64" fill="none" aria-hidden="true">
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20" stroke="#2c3531"
+                stroke-width="3.6" stroke-linecap="round" />
+              <path d="M14 44V16c0-6.6 5.4-12 12-12s12 5.4 12 12v32c0 8.8-7.2 16-16 16S6 56.8 6 48V20"
+                stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+
+            <div class="note-top">
+              <span class="note-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2.5L4.5 5.8v5.9c0 4.8 3.2 9.2 7.5 10.6 4.3-1.4 7.5-5.8 7.5-10.6V5.8L12 2.5z" />
+                  <path d="M8.8 12.2l2.1 2.1 4.4-4.5" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="note-content">
+              <h3 class="note-title">4. Instant Risk Verdict</h3>
+              <p class="note-body">
+                Within seconds, <span class="hl-phrase hl-serif">Scam's Vision</span> provides a <span
+                  class="hl-phrase">risk score, scam category, confidence level</span>,
+                and <span class="hl-phrase">practical safety recommendations</span>, helping users make informed
+                decisions and stay
+                protected from digital fraud. Actionable next steps tell you clearly whether to proceed,
+                verify independently, block the sender, or report the threat before any credentials or
+                funds are put at risk.
+              </p>
+              <div class="note-footer" aria-hidden="true">
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+                <span class="note-dot"></span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-    </main>
-  </div>
+    </div>
+  </section>
+
+  <section id="about" class="book-section" aria-labelledby="book-guide-title">
+    <span id="faqs" class="book-anchor" aria-hidden="true"></span>
+    <header class="book-header">
+      <h2 id="book-guide-title" class="book-heading">About & FAQs</h2>
+    </header>
+    <div id="book-wrapper" class="book-wrapper">
+      <div id="book-viewport" class="book-viewport">
+        <canvas id="book-canvas" class="book-canvas" role="region" tabindex="0"
+          aria-label="Interactive Phishora About and FAQs 3D book"></canvas>
+        <div id="book-fallback" class="book-fallback" hidden></div>
+      </div>
+
+      <!-- Single accessible control set: flanks book on desktop/tablet, bottom bar on narrow mobile -->
+      <button id="book-prev" class="book-btn book-btn-prev" type="button" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <span id="book-indicator" class="book-indicator" aria-live="polite">Cover</span>
+
+      <button id="book-next" class="book-btn book-btn-next" type="button" aria-label="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Original page content templates (zero duplication, cleanly reused by the 3D engine) -->
+    <div id="book-page-source" hidden>
+      <template data-face="cover-front">
+        <div class="bpage bpage-cover">
+          <div class="cover-frame">
+            <div class="cover-crease" aria-hidden="true"></div>
+            <img class="cover-logo" src="assets/phishora-logo.png" alt="Phishora logo" width="224" height="257"
+              loading="lazy" decoding="async" />
+            <div class="cover-brand">PHISHORA</div>
+            <div class="cover-rule" aria-hidden="true"></div>
+            <div class="cover-title">
+              <span class="cover-about">About</span>
+              <span class="cover-amp">&amp;</span>
+              <span class="cover-faqs">FAQs</span>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <template data-face="inside-front">
+        <div class="bpage bpage-endpaper bpage-endpaper-left">
+          <div class="endpaper-frame">
+            <img class="endpaper-logo" src="assets/phishora-logo.png" alt="" width="224" height="257" loading="lazy"
+              decoding="async" aria-hidden="true" />
+            <span class="endpaper-mark">PHISHORA</span>
+          </div>
+        </div>
+      </template>
+
+      <template data-face="inside-back">
+        <div class="bpage bpage-endpaper bpage-endpaper-right">
+          <div class="endpaper-frame">
+            <span class="endpaper-mark">STAY PROTECTED</span>
+          </div>
+        </div>
+      </template>
+
+      <template data-face="cover-back">
+        <div class="bpage bpage-cover bpage-cover-back">
+          <div class="cover-frame">
+            <img class="cover-logo cover-logo-back" src="assets/phishora-logo.png" alt="" width="224" height="257"
+              loading="lazy" decoding="async" aria-hidden="true" />
+            <div class="cover-brand">PHISHORA</div>
+          </div>
+        </div>
+      </template>
+
+      <template data-face="p1">
+        <div class="bpage bpage-divider">
+          <h2 class="divider-title">About<br />Phishora</h2>
+          <div class="divider-rule" aria-hidden="true"></div>
+          <span class="page-number">01</span>
+        </div>
+      </template>
+
+      <template data-face="p2">
+        <div class="bpage bpage-content">
+          <span class="page-label">About Phishora</span>
+          <h3 class="page-heading">Why Phishora Exists</h3>
+          <p class="page-text">
+            Phishora is an anti-phishing platform built to stop digital deception early.
+            Using <strong>Scam's Vision</strong>, it inspects suspicious emails, links, texts,
+            and screenshots for hidden threats before you act.
+          </p>
+          <span class="page-number">02</span>
+        </div>
+      </template>
+
+      <template data-face="p3">
+        <div class="bpage bpage-content">
+          <span class="page-label">About Phishora</span>
+          <h3 class="page-heading">Clarity, Speed &amp; Privacy</h3>
+          <p class="page-text">
+            Every scan delivers an instant risk score, plain-language warning signs, and
+            practical next steps inside an isolated, privacy-first environment.
+          </p>
+          <span class="page-number">03</span>
+        </div>
+      </template>
+
+      <template data-face="p4">
+        <div class="bpage bpage-divider">
+          <h2 class="divider-title">FAQs</h2>
+          <div class="divider-rule" aria-hidden="true"></div>
+          <span class="page-number">04</span>
+        </div>
+      </template>
+
+      <template data-face="p5">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 01</span>
+          <h3 class="faq-question">Why choose Phishora over any other anti-phishing model?</h3>
+          <p class="page-text">
+            Phishora goes beyond static blacklists by analyzing language patterns, visual cues,
+            sender behavior, and redirects together — catching new phishing attempts with clear
+            explanations.
+          </p>
+          <span class="page-number">05</span>
+        </div>
+      </template>
+
+      <template data-face="p6">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 02</span>
+          <h3 class="faq-question">Does Phishora store my private or personal data?</h3>
+          <p class="page-text">
+            No. Submissions are scanned inside an isolated environment only to produce your
+            verdict. We do not sell, share, or keep your personal data.
+          </p>
+          <span class="page-number">06</span>
+        </div>
+      </template>
+
+      <template data-face="p7">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 03</span>
+          <h3 class="faq-question">What should I do if a file or link is flagged as dangerous?</h3>
+          <p class="page-text">
+            Do not click, reply, or share details. Delete the file, block the sender, and
+            update passwords with two-factor authentication if you already interacted with it.
+          </p>
+          <span class="page-number">07</span>
+        </div>
+      </template>
+
+      <template data-face="p8">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 04</span>
+          <h3 class="faq-question">Is Phishora available 24/7?</h3>
+          <p class="page-text">
+            Yes. Automated threat analysis runs around the clock so you can check suspicious
+            messages, links, or screenshots anytime — day or night.
+          </p>
+          <span class="page-number">08</span>
+        </div>
+      </template>
+
+      <template data-face="p9">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 05</span>
+          <h3 class="faq-question">What types of content can I submit?</h3>
+          <p class="page-text">
+            You can submit suspicious SMS messages, emails, website links, QR destinations,
+            and screenshots of fake login pages or payment requests.
+          </p>
+          <span class="page-number">09</span>
+        </div>
+      </template>
+
+      <template data-face="p10">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 06</span>
+          <h3 class="faq-question">Can Phishora scan phishing inside screenshots?</h3>
+          <p class="page-text">
+            Yes. Scam's Vision checks image content for spoofed branding, urgent payment
+            prompts, altered sender names, and hidden links.
+          </p>
+          <span class="page-number">10</span>
+        </div>
+      </template>
+
+      <template data-face="p11">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 07</span>
+          <h3 class="faq-question">How fast do I get a risk verdict?</h3>
+          <p class="page-text">
+            Most scans finish within seconds, giving you a risk score, scam category,
+            confidence level, and clear safety advice.
+          </p>
+          <span class="page-number">11</span>
+        </div>
+      </template>
+
+      <template data-face="p12">
+        <div class="bpage bpage-content bpage-faq">
+          <span class="page-label">FAQ 08</span>
+          <h3 class="faq-question">Do I need technical skills to read the report?</h3>
+          <p class="page-text">
+            No. Every result uses simple, everyday language to highlight warning signs and
+            tell you what to do next.
+          </p>
+          <span class="page-number">12</span>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <footer id="footer" class="site-footer" aria-label="Phishora footer">
+    <div id="footer-stage" class="footer-stage">
+      <!-- Custom TESSERACT-family angular segmented PHISHORA SVG wordmark (Individual-Letter Pixelated Hover) -->
+      <div id="footer-wordmark" class="footer-wordmark" aria-hidden="true">
+        <svg id="footer-wordmark-svg" class="footer-wordmark-svg" viewBox="0 0 1126 140"
+          preserveAspectRatio="xMidYMid meet" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g id="phishora-wordmark-glyphs">
+            <!-- P (x: 0..140) -->
+            <g transform="translate(0,0)">
+              <g class="wordmark-letter wl-0">
+                <g class="wl-solid">
+                  <polygon
+                    points="0,92 0,22 22,0 118,0 140,22 140,64 118,86 42,86 42,56 106,56 108,54 108,30 106,28 32,28 32,60" />
+                  <polygon points="0,102 32,70 32,114 0,140" />
+                </g>
+                <path class="wl-pixel"
+                  d="M15.56,0.0h108.88v7.78h-108.88zM7.78,7.78h124.44v7.78h-124.44zM0.0,15.56h140.0v7.77h-140.0zM0.0,23.33h140.0v7.78h-140.0zM0.0,31.11h31.11v7.78h-31.11zM108.89,31.11h31.11v7.78h-31.11zM0.0,38.89h31.11v7.78h-31.11zM108.89,38.89h31.11v7.78h-31.11zM0.0,46.67h31.11v7.77h-31.11zM108.89,46.67h31.11v7.77h-31.11zM0.0,54.44h31.11v7.78h-31.11zM38.89,54.44h101.11v7.78h-101.11zM0.0,62.22h23.33v7.78h-23.33zM38.89,62.22h101.11v7.78h-101.11zM0.0,70.0h15.56v7.78h-15.56zM38.89,70.0h93.33v7.78h-93.33zM0.0,77.78h7.78v7.78h-7.78zM23.33,77.78h7.78v7.78h-7.78zM38.89,77.78h85.55v7.78h-85.55zM15.56,85.56h15.55v7.77h-15.55zM7.78,93.33h23.33v7.78h-23.33zM0.0,101.11h31.11v7.78h-31.11zM0.0,108.89h31.11v7.78h-31.11zM0.0,116.67h23.33v7.77h-23.33zM0.0,124.44h15.56v7.78h-15.56zM0.0,132.22h7.78v7.78h-7.78z" />
+              </g>
+            </g>
+
+            <!-- H1 (x: 154..302) -->
+            <g transform="translate(154,0)">
+              <g class="wordmark-letter wl-1">
+                <g class="wl-solid">
+                  <polygon points="0,0 32,0 32,54 102,54 70,86 32,86 32,114 0,140" />
+                  <polygon points="116,0 148,0 148,140 116,114 116,86 80,86 112,54 116,54" />
+                </g>
+                <path class="wl-pixel"
+                  d="M0.0,0.0h31.16v7.78h-31.16zM116.84,0.0h31.16v7.78h-31.16zM0.0,7.78h31.16v7.78h-31.16zM116.84,7.78h31.16v7.78h-31.16zM0.0,15.56h31.16v7.77h-31.16zM116.84,15.56h31.16v7.77h-31.16zM0.0,23.33h31.16v7.78h-31.16zM116.84,23.33h31.16v7.78h-31.16zM0.0,31.11h31.16v7.78h-31.16zM116.84,31.11h31.16v7.78h-31.16zM0.0,38.89h31.16v7.78h-31.16zM116.84,38.89h31.16v7.78h-31.16zM0.0,46.67h31.16v7.77h-31.16zM116.84,46.67h31.16v7.77h-31.16zM0.0,54.44h101.26v7.78h-101.26zM109.05,54.44h38.95v7.78h-38.95zM0.0,62.22h93.47v7.78h-93.47zM101.26,62.22h46.74v7.78h-46.74zM0.0,70.0h85.68v7.78h-85.68zM93.47,70.0h54.53v7.78h-54.53zM0.0,77.78h77.89v7.78h-77.89zM85.68,77.78h62.32v7.78h-62.32zM0.0,85.56h31.16v7.77h-31.16zM116.84,85.56h31.16v7.77h-31.16zM0.0,93.33h31.16v7.78h-31.16zM116.84,93.33h31.16v7.78h-31.16zM0.0,101.11h31.16v7.78h-31.16zM116.84,101.11h31.16v7.78h-31.16zM0.0,108.89h31.16v7.78h-31.16zM116.84,108.89h31.16v7.78h-31.16zM0.0,116.67h23.37v7.77h-23.37zM124.63,116.67h23.37v7.77h-23.37zM0.0,124.44h15.58v7.78h-15.58zM132.42,124.44h15.58v7.78h-15.58zM0.0,132.22h7.79v7.78h-7.79zM140.21,132.22h7.79v7.78h-7.79z" />
+              </g>
+            </g>
+
+            <!-- I (x: 316..358) -->
+            <g transform="translate(316,0)">
+              <g class="wordmark-letter wl-2">
+                <g class="wl-solid">
+                  <polygon points="0,0 42,0 42,54 0,96" />
+                  <polygon points="0,106 42,64 42,140 0,114" />
+                </g>
+                <path class="wl-pixel"
+                  d="M0.0,0.0h42.0v7.78h-42.0zM0.0,7.78h42.0v7.78h-42.0zM0.0,15.56h42.0v7.77h-42.0zM0.0,23.33h42.0v7.78h-42.0zM0.0,31.11h42.0v7.78h-42.0zM0.0,38.89h42.0v7.78h-42.0zM0.0,46.67h42.0v7.77h-42.0zM0.0,54.44h42.0v7.78h-42.0zM0.0,62.22h33.6v7.78h-33.6zM0.0,70.0h25.2v7.78h-25.2zM33.6,70.0h8.4v7.78h-8.4zM0.0,77.78h16.8v7.78h-16.8zM25.2,77.78h16.8v7.78h-16.8zM0.0,85.56h8.4v7.77h-8.4zM16.8,85.56h25.2v7.77h-25.2zM8.4,93.33h33.6v7.78h-33.6zM0.0,101.11h42.0v7.78h-42.0zM0.0,108.89h42.0v7.78h-42.0zM8.4,116.67h33.6v7.77h-33.6zM25.2,124.44h16.8v7.78h-16.8zM33.6,132.22h8.4v7.78h-8.4z" />
+              </g>
+            </g>
+
+            <!-- S (x: 372..516) -->
+            <g transform="translate(372,0)">
+              <g class="wordmark-letter wl-3">
+                <g class="wl-solid">
+                  <polygon points="0,24 24,0 144,0 116,28 32,28 32,56 94,56 62,88 24,88 0,64" />
+                  <polygon points="72,88 104,56 120,56 144,80 144,116 120,140 0,140 28,112 112,112 112,88" />
+                </g>
+                <path class="wl-pixel"
+                  d="M22.74,0.0h113.68v7.78h-113.68zM15.16,7.78h113.68v7.78h-113.68zM7.58,15.56h113.68v7.77h-113.68zM0.0,23.33h113.68v7.78h-113.68zM0.0,31.11h30.32v7.78h-30.32zM0.0,38.89h30.32v7.78h-30.32zM0.0,46.67h30.32v7.77h-30.32zM0.0,54.44h90.95v7.78h-90.95zM98.53,54.44h22.73v7.78h-22.73zM0.0,62.22h83.37v7.78h-83.37zM90.95,62.22h37.89v7.78h-37.89zM7.58,70.0h68.21v7.78h-68.21zM83.37,70.0h53.05v7.78h-53.05zM15.16,77.78h53.05v7.78h-53.05zM75.79,77.78h68.21v7.78h-68.21zM106.11,85.56h37.89v7.77h-37.89zM113.68,93.33h30.32v7.78h-30.32zM113.68,101.11h30.32v7.78h-30.32zM30.32,108.89h113.68v7.78h-113.68zM22.74,116.67h113.68v7.77h-113.68zM15.16,124.44h113.68v7.78h-113.68zM7.58,132.22h113.68v7.78h-113.68z" />
+              </g>
+            </g>
+
+            <!-- H2 (x: 528..676) -->
+            <g transform="translate(528,0)">
+              <g class="wordmark-letter wl-4">
+                <g class="wl-solid">
+                  <polygon points="0,0 32,0 32,54 102,54 70,86 32,86 32,114 0,140" />
+                  <polygon points="116,0 148,0 148,140 116,114 116,86 80,86 112,54 116,54" />
+                </g>
+                <path class="wl-pixel"
+                  d="M0.0,0.0h31.16v7.78h-31.16zM116.84,0.0h31.16v7.78h-31.16zM0.0,7.78h31.16v7.78h-31.16zM116.84,7.78h31.16v7.78h-31.16zM0.0,15.56h31.16v7.77h-31.16zM116.84,15.56h31.16v7.77h-31.16zM0.0,23.33h31.16v7.78h-31.16zM116.84,23.33h31.16v7.78h-31.16zM0.0,31.11h31.16v7.78h-31.16zM116.84,31.11h31.16v7.78h-31.16zM0.0,38.89h31.16v7.78h-31.16zM116.84,38.89h31.16v7.78h-31.16zM0.0,46.67h31.16v7.77h-31.16zM116.84,46.67h31.16v7.77h-31.16zM0.0,54.44h101.26v7.78h-101.26zM109.05,54.44h38.95v7.78h-38.95zM0.0,62.22h93.47v7.78h-93.47zM101.26,62.22h46.74v7.78h-46.74zM0.0,70.0h85.68v7.78h-85.68zM93.47,70.0h54.53v7.78h-54.53zM0.0,77.78h77.89v7.78h-77.89zM85.68,77.78h62.32v7.78h-62.32zM0.0,85.56h31.16v7.77h-31.16zM116.84,85.56h31.16v7.77h-31.16zM0.0,93.33h31.16v7.78h-31.16zM116.84,93.33h31.16v7.78h-31.16zM0.0,101.11h31.16v7.78h-31.16zM116.84,101.11h31.16v7.78h-31.16zM0.0,108.89h31.16v7.78h-31.16zM116.84,108.89h31.16v7.78h-31.16zM0.0,116.67h23.37v7.77h-23.37zM124.63,116.67h23.37v7.77h-23.37zM0.0,124.44h15.58v7.78h-15.58zM132.42,124.44h15.58v7.78h-15.58zM0.0,132.22h7.79v7.78h-7.79zM140.21,132.22h7.79v7.78h-7.79z" />
+              </g>
+            </g>
+
+            <!-- O (x: 690..838) -->
+            <g transform="translate(690,0)">
+              <g class="wordmark-letter wl-5">
+                <g class="wl-solid">
+                  <polygon points="30,140 26,140 0,114 0,26 26,0 108,0 80,28 46,28 32,42 32,98 46,112 58,112" />
+                  <polygon
+                    points="40,140 68,112 102,112 116,98 116,42 102,28 90,28 118,0 122,0 148,26 148,114 122,140" />
+                </g>
+                <path class="wl-pixel"
+                  d="M23.37,0.0h77.89v7.78h-77.89zM116.84,0.0h7.79v7.78h-7.79zM15.58,7.78h77.89v7.78h-77.89zM109.05,7.78h23.37v7.78h-23.37zM7.79,15.56h77.89v7.77h-77.89zM101.26,15.56h38.95v7.77h-38.95zM0.0,23.33h77.89v7.78h-77.89zM93.47,23.33h54.53v7.78h-54.53zM0.0,31.11h38.95v7.78h-38.95zM109.05,31.11h38.95v7.78h-38.95zM0.0,38.89h31.16v7.78h-31.16zM116.84,38.89h31.16v7.78h-31.16zM0.0,46.67h31.16v7.77h-31.16zM116.84,46.67h31.16v7.77h-31.16zM0.0,54.44h31.16v7.78h-31.16zM116.84,54.44h31.16v7.78h-31.16zM0.0,62.22h31.16v7.78h-31.16zM116.84,62.22h31.16v7.78h-31.16zM0.0,70.0h31.16v7.78h-31.16zM116.84,70.0h31.16v7.78h-31.16zM0.0,77.78h31.16v7.78h-31.16zM116.84,77.78h31.16v7.78h-31.16zM0.0,85.56h31.16v7.77h-31.16zM116.84,85.56h31.16v7.77h-31.16zM0.0,93.33h31.16v7.78h-31.16zM116.84,93.33h31.16v7.78h-31.16zM0.0,101.11h38.95v7.78h-38.95zM109.05,101.11h38.95v7.78h-38.95zM0.0,108.89h54.53v7.78h-54.53zM70.11,108.89h77.89v7.78h-77.89zM7.79,116.67h38.95v7.77h-38.95zM62.32,116.67h77.89v7.77h-77.89zM15.58,124.44h23.37v7.78h-23.37zM54.53,124.44h77.89v7.78h-77.89zM23.37,132.22h7.79v7.78h-7.79zM46.74,132.22h77.89v7.78h-77.89z" />
+              </g>
+            </g>
+
+            <!-- R (x: 851..985) -->
+            <g transform="translate(851,0)">
+              <g class="wordmark-letter wl-6">
+                <g class="wl-solid">
+                  <polygon
+                    points="0,92 0,0 110,0 134,24 134,56 106,84 42,84 42,56 100,56 102,54 102,30 100,28 32,28 32,60" />
+                  <polygon points="0,102 32,70 32,114 0,140" />
+                  <polygon points="44,92 84,92 134,140 94,140" />
+                </g>
+                <path class="wl-pixel"
+                  d="M0.0,0.0h110.35v7.78h-110.35zM0.0,7.78h118.24v7.78h-118.24zM0.0,15.56h126.12v7.77h-126.12zM0.0,23.33h134.0v7.78h-134.0zM0.0,31.11h31.53v7.78h-31.53zM102.47,31.11h31.53v7.78h-31.53zM0.0,38.89h31.53v7.78h-31.53zM102.47,38.89h31.53v7.78h-31.53zM0.0,46.67h31.53v7.77h-31.53zM102.47,46.67h31.53v7.77h-31.53zM0.0,54.44h31.53v7.78h-31.53zM39.41,54.44h94.59v7.78h-94.59zM0.0,62.22h23.65v7.78h-23.65zM39.41,62.22h86.71v7.78h-86.71zM0.0,70.0h15.76v7.78h-15.76zM39.41,70.0h78.83v7.78h-78.83zM0.0,77.78h7.88v7.78h-7.88zM23.65,77.78h7.88v7.78h-7.88zM39.41,77.78h70.94v7.78h-70.94zM15.76,85.56h15.77v7.77h-15.77zM7.88,93.33h23.65v7.78h-23.65zM47.29,93.33h39.42v7.78h-39.42zM0.0,101.11h31.53v7.78h-31.53zM55.18,101.11h39.41v7.78h-39.41zM0.0,108.89h31.53v7.78h-31.53zM63.06,108.89h39.41v7.78h-39.41zM0.0,116.67h23.65v7.77h-23.65zM70.94,116.67h39.41v7.77h-39.41zM0.0,124.44h15.76v7.78h-15.76zM78.82,124.44h39.42v7.78h-39.42zM0.0,132.22h7.88v7.78h-7.88zM86.71,132.22h39.41v7.78h-39.41z" />
+              </g>
+            </g>
+
+            <!-- A (x: 992..1126) -->
+            <g transform="translate(992,0)">
+              <g class="wordmark-letter wl-7">
+                <g class="wl-solid">
+                  <polygon points="0,140 78,0 134,0 134,10 102,42 102,30 36,140" />
+                  <polygon points="102,52 134,20 134,140 102,114 102,118 57,118 72,92 102,92" />
+                </g>
+                <path class="wl-pixel"
+                  d="M78.82,0.0h55.18v7.78h-55.18zM70.94,7.78h63.06v7.78h-63.06zM63.06,15.56h63.06v7.77h-63.06zM63.06,23.33h55.18v7.78h-55.18zM126.12,23.33h7.88v7.78h-7.88zM55.18,31.11h55.17v7.78h-55.17zM118.24,31.11h15.76v7.78h-15.76zM55.18,38.89h39.41v7.78h-39.41zM110.35,38.89h23.65v7.78h-23.65zM47.29,46.67h39.42v7.77h-39.42zM102.47,46.67h31.53v7.77h-31.53zM47.29,54.44h39.42v7.78h-39.42zM102.47,54.44h31.53v7.78h-31.53zM39.41,62.22h39.41v7.78h-39.41zM102.47,62.22h31.53v7.78h-31.53zM39.41,70.0h39.41v7.78h-39.41zM102.47,70.0h31.53v7.78h-31.53zM31.53,77.78h39.41v7.78h-39.41zM102.47,77.78h31.53v7.78h-31.53zM23.65,85.56h39.41v7.77h-39.41zM102.47,85.56h31.53v7.77h-31.53zM23.65,93.33h39.41v7.78h-39.41zM70.94,93.33h63.06v7.78h-63.06zM15.76,101.11h39.42v7.78h-39.42zM63.06,101.11h70.94v7.78h-70.94zM15.76,108.89h39.42v7.78h-39.42zM63.06,108.89h70.94v7.78h-70.94zM7.88,116.67h39.41v7.77h-39.41zM110.35,116.67h23.65v7.77h-23.65zM7.88,124.44h39.41v7.78h-39.41zM118.24,124.44h15.76v7.78h-15.76zM0.0,132.22h39.41v7.78h-39.41zM126.12,132.22h7.88v7.78h-7.88z" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="footer-mount-pin" aria-hidden="true"></div>
+
+      <div id="footer-cord-wrap" class="footer-cord-wrap" aria-hidden="true">
+        <div class="footer-cord-line"></div>
+      </div>
+
+      <div id="footer-glass-rig" class="footer-glass-rig" role="img" tabindex="0"
+        aria-label="Interactive hanging gold and mahogany magnifying glass">
+        <div id="footer-glass-shadow" class="footer-glass-shadow" aria-hidden="true"></div>
+
+        <!-- Live optical 1.48x magnified custom PHISHORA vector wordmark synced with lens physics -->
+        <div class="footer-lens-aperture" aria-hidden="true">
+          <div id="footer-lens-mag-word" class="footer-lens-mag-word">
+            <svg class="footer-wordmark-svg" viewBox="0 0 1126 140" preserveAspectRatio="xMidYMid meet"
+              fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <use href="#phishora-wordmark-glyphs" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Polished brass & burgundy mahogany magnifying glass matching reference -->
+        <svg class="footer-glass-svg" viewBox="0 0 240 412" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <defs>
+            <!-- Polished gold/brass gradients matched to -124deg sunlit orientation -->
+            <linearGradient id="gold-metal-h" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#5a3c05" />
+              <stop offset="14%" stop-color="#cfa030" />
+              <stop offset="32%" stop-color="#fff1ad" />
+              <stop offset="48%" stop-color="#e5b84b" />
+              <stop offset="66%" stop-color="#9e6d12" />
+              <stop offset="86%" stop-color="#f8df82" />
+              <stop offset="100%" stop-color="#4e3404" />
+            </linearGradient>
+
+            <linearGradient id="gold-rim-outer" x1="88%" y1="92%" x2="15%" y2="8%">
+              <stop offset="0%" stop-color="#fff5be" />
+              <stop offset="16%" stop-color="#dfb03e" />
+              <stop offset="36%" stop-color="#845a0a" />
+              <stop offset="56%" stop-color="#fbe48d" />
+              <stop offset="76%" stop-color="#b78016" />
+              <stop offset="92%" stop-color="#694607" />
+              <stop offset="100%" stop-color="#4c3204" />
+            </linearGradient>
+
+            <linearGradient id="gold-rim-bevel" x1="12%" y1="88%" x2="85%" y2="12%">
+              <stop offset="0%" stop-color="#fff7cc" />
+              <stop offset="26%" stop-color="#ce9826" />
+              <stop offset="52%" stop-color="#593c06" />
+              <stop offset="78%" stop-color="#ecc255" />
+              <stop offset="100%" stop-color="#7c530a" />
+            </linearGradient>
+
+            <linearGradient id="gold-rim-inner-well" x1="18%" y1="12%" x2="84%" y2="90%">
+              <stop offset="0%" stop-color="#3c2803" />
+              <stop offset="35%" stop-color="#966812" />
+              <stop offset="68%" stop-color="#d8a838" />
+              <stop offset="100%" stop-color="#2c1c02" />
+            </linearGradient>
+
+            <!-- Rich mahogany / burgundy lacquered wood handle -->
+            <linearGradient id="wood-mahogany" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#220604" />
+              <stop offset="18%" stop-color="#5e1712" />
+              <stop offset="34%" stop-color="#9a3428" />
+              <stop offset="46%" stop-color="#c45c4d" />
+              <stop offset="58%" stop-color="#83251d" />
+              <stop offset="82%" stop-color="#4c110d" />
+              <stop offset="100%" stop-color="#1b0503" />
+            </linearGradient>
+
+            <linearGradient id="wood-end-shade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0f0302" stop-opacity="0.45" />
+              <stop offset="14%" stop-color="#000000" stop-opacity="0" />
+              <stop offset="86%" stop-color="#000000" stop-opacity="0" />
+              <stop offset="100%" stop-color="#0f0302" stop-opacity="0.52" />
+            </linearGradient>
+
+            <!-- Optical convex glass edge refraction & lower meniscus matching reference -->
+            <linearGradient id="glass-caustic" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#d9f1f7" stop-opacity="0.16" />
+              <stop offset="46%" stop-color="#94cadb" stop-opacity="0.34" />
+              <stop offset="80%" stop-color="#4e899c" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#284c58" stop-opacity="0.22" />
+            </linearGradient>
+
+            <linearGradient id="glass-edge-refraction" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.36" />
+              <stop offset="32%" stop-color="#a8dce8" stop-opacity="0.12" />
+              <stop offset="68%" stop-color="#5da7ba" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
+            </linearGradient>
+
+            <radialGradient id="glass-dome" cx="56%" cy="60%" r="66%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+              <stop offset="42%" stop-color="#eefafd" stop-opacity="0.04" />
+              <stop offset="78%" stop-color="#8ec4d4" stop-opacity="0.09" />
+              <stop offset="93%" stop-color="#538fa1" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#1a323b" stop-opacity="0.26" />
+            </radialGradient>
+
+            <radialGradient id="pommel-dome" cx="62%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fff8cc" />
+              <stop offset="42%" stop-color="#d8a533" />
+              <stop offset="85%" stop-color="#7c520a" />
+              <stop offset="100%" stop-color="#4b3104" />
+            </radialGradient>
+
+            <clipPath id="handle-wood-clip">
+              <rect x="106" y="36" width="28" height="128" rx="4" />
+            </clipPath>
+
+            <clipPath id="lens-interior-clip">
+              <circle cx="120" cy="304" r="79" />
+            </clipPath>
+          </defs>
+
+          <!-- Clean domed gold end-cap / pommel + seated brass washer collar -->
+          <path d="M104 28 C104 15.5, 136 15.5, 136 28 L135 34 L105 34 Z" fill="url(#pommel-dome)" stroke="#4e3404"
+            stroke-width="0.9" />
+          <ellipse cx="125" cy="23" rx="4.2" ry="2.2" transform="rotate(-18 125 23)" fill="#ffffff"
+            fill-opacity="0.58" />
+          <rect x="103" y="32" width="34" height="5" rx="2.5" fill="url(#gold-metal-h)" stroke="#4c3204"
+            stroke-width="0.6" />
+
+          <!-- Polished burgundy mahogany cylindrical handle with fine satin woodgrain -->
+          <g clip-path="url(#handle-wood-clip)">
+            <rect x="106" y="36" width="28" height="128" rx="4" fill="url(#wood-mahogany)" />
+            <path d="M111 36 C110 74 113 118 111 164" stroke="#2d0907" stroke-opacity="0.55" stroke-width="1.1" />
+            <path d="M116 36 C117 78 115 122 117 164" stroke="#42100c" stroke-opacity="0.45" stroke-width="0.9" />
+            <path d="M126 36 C127 72 125 116 126 164" stroke="#3c0d0a" stroke-opacity="0.42" stroke-width="0.85" />
+            <path d="M130 36 C129 82 131 124 130 164" stroke="#1e0503" stroke-opacity="0.52" stroke-width="1" />
+            <rect x="121.5" y="39" width="3.8" height="122" rx="1.9" fill="#ffffff" fill-opacity="0.24" />
+            <rect x="126.2" y="42" width="1.1" height="116" rx="0.55" fill="#ffd9cc" fill-opacity="0.16" />
+            <rect x="106" y="36" width="28" height="128" rx="4" fill="url(#wood-end-shade)" />
+          </g>
+
+          <!-- Turned gold ferrule rings above angular collar -->
+          <rect x="103" y="162" width="34" height="5.8" rx="2.9" fill="url(#gold-metal-h)" stroke="#4e3404"
+            stroke-width="0.55" />
+          <path d="M107 168 L133 168 L135 174 L105 174 Z" fill="url(#gold-metal-h)" stroke="#4e3404"
+            stroke-width="0.55" />
+          <rect x="101.5" y="174" width="37" height="4.5" rx="2.2" fill="url(#gold-metal-h)" stroke="#4e3404"
+            stroke-width="0.55" />
+
+          <!-- Angular chamfered gold neck bracket joining handle to bezel -->
+          <path d="M101 178 L139 178 L143 205 L129 211 L111 211 L97 205 Z" fill="url(#gold-metal-h)" stroke="#513604"
+            stroke-width="1" />
+          <path d="M103 179 L106 205" stroke="#3c2803" stroke-opacity="0.45" stroke-width="0.9" />
+          <path d="M137 179 L134 205" stroke="#fff4bd" stroke-opacity="0.42" stroke-width="1" />
+          <path d="M124 179 L129 179 L134 206 L128 208 Z" fill="#fff5be" fill-opacity="0.42" />
+
+          <!-- Brass suspension lug, collar pin & ring on shoulder (handle down-left, lens up-right) -->
+          <path d="M137 196 L151 210 L144 221 L130 207 Z" fill="url(#gold-metal-h)" stroke="#513604"
+            stroke-width="0.9" />
+          <circle cx="139" cy="206" r="2.2" fill="#8d6210" stroke="#3c2803" stroke-width="0.6" />
+          <circle cx="152" cy="214" r="7.5" stroke="url(#gold-rim-outer)" stroke-width="3.2" fill="none" />
+          <circle cx="152" cy="214" r="5.9" stroke="#fff3b8" stroke-opacity="0.35" stroke-width="0.7" fill="none" />
+
+          <!-- Transparent convex optical glass lens (oriented for -124deg resting slant) -->
+          <g clip-path="url(#lens-interior-clip)" transform="rotate(124 120 304)">
+            <circle cx="120" cy="304" r="79" fill="rgba(255,255,255,0.001)" />
+            <circle cx="120" cy="304" r="79" fill="url(#glass-dome)" />
+            <!-- Fine perimeter optical refraction halo inside the bezel wall -->
+            <circle cx="120" cy="304" r="77" stroke="url(#glass-edge-refraction)" stroke-width="3.2" fill="none" />
+            <circle cx="120" cy="304" r="74" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.8" fill="none" />
+
+            <!-- Curved lower cyan-tinted glass thickness meniscus -->
+            <path d="M42 342 Q120 388 198 342 L182 325 Q120 362 58 325 Z" fill="url(#glass-caustic)" />
+            <path d="M48 338 Q120 381 192 338" stroke="#c9eef7" stroke-opacity="0.28" stroke-width="1.4" fill="none" />
+            <path d="M54 328 Q120 366 186 328" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.5" fill="none" />
+
+            <!-- Dynamic specular highlight group shifted subtly with swing angle -->
+            <g id="footer-lens-glint">
+              <!-- Soft diagonal window reflection band -->
+              <path d="M56 266 Q116 226 176 260 L169 273 Q116 244 63 277 Z" fill="#ffffff" fill-opacity="0.09" />
+              <path d="M66 254 Q118 228 172 256" stroke="#ffffff" stroke-opacity="0.34" stroke-width="3"
+                stroke-linecap="round" fill="none" />
+              <ellipse cx="166" cy="264" rx="5.5" ry="3.2" transform="rotate(32 166 264)" fill="#ffffff"
+                fill-opacity="0.72" />
+              <circle cx="173" cy="272" r="1.9" fill="#ffffff" fill-opacity="0.48" />
+            </g>
+          </g>
+
+          <!-- Thick stepped polished gold circular bezel ring with inner well depth & subtle brushed hairline -->
+          <circle cx="120" cy="304" r="91" stroke="url(#gold-rim-outer)" stroke-width="18" fill="none" />
+          <circle cx="120" cy="304" r="91" stroke="#fff7cf" stroke-opacity="0.16" stroke-width="0.9"
+            stroke-dasharray="18 24 6 14" fill="none" />
+          <circle cx="120" cy="304" r="85" stroke="url(#gold-rim-bevel)" stroke-width="6.5" fill="none" />
+          <circle cx="120" cy="304" r="81.2" stroke="url(#gold-rim-inner-well)" stroke-width="2.6" fill="none" />
+          <circle cx="120" cy="304" r="79.3" stroke="#3c2703" stroke-opacity="0.7" stroke-width="1.4" fill="none" />
+          <circle cx="120" cy="304" r="99.5" stroke="#fff4bf" stroke-opacity="0.45" stroke-width="1.2" fill="none" />
+        </svg>
+      </div>
+    </div>
+
+    <span class="sr-only">PHISHORA</span>
+  </footer>
+
+  <svg width="0" height="0" style="position:fixed;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-filter" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.02" numOctaves="3" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2" result="smoothNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="34" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
 
   <script src="hero-shield.js" defer></script>
+  <script src="notes-anim.js" defer></script>
+  <script src="book.js" defer></script>
+  <script src="footer-glass.js" defer></script>
 </body>
+
 </html>

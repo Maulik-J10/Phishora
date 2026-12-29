@@ -83,25 +83,30 @@
     '#9ca3a0', // 4: soft silver
     '#e2e6e4', // 5: light white
     '#ffffff', // 6: pure white (shield borders)
+    '#ffffff', // 7: dark-mode shield steady alias
+    '#ffffff', // 8: dark-mode shield steady alias
   ];
   const LIGHT_PALETTE = [
-    '#1e333f', // 0: subtle muted midnight-slate
-    '#365858', // 1: mid-low emerald slate
-    '#668F83', // 2: background ASCII green-sage
-    '#79D9A7', // 3: bright emerald numerical highlights
-    '#82b9a1', // 4: soft emerald shield
-    '#b3e5cd', // 5: light mint shield
-    '#D7F4E5', // 6: crisp emerald-white shield borders
+    '#25804F', // 0: Emerald Green moving ambient ASCII
+    '#25804F', // 1: Emerald Green moving ambient ASCII
+    '#25804F', // 2: Emerald Green moving ambient ASCII
+    '#25804F', // 3: Emerald Green moving ambient ASCII
+    '#000000', // 4: Pitch Black early-flight shield
+    '#000000', // 5: Pitch Black mid-flight shield
+    '#000000', // 6: Pitch Black settled shield
+    '#000000', // 7: Pitch Black shield steady alias
+    '#000000', // 8: Pitch Black shield steady alias
   ];
   const DARK_BG = '#000000';
-  const LIGHT_BG = '#111D2A';
+  const LIGHT_BG = '#F1F0E9';
 
   function isLightTheme() {
     return document.documentElement && document.documentElement.getAttribute('data-theme') === 'light';
   }
 
-  let PALETTE = isLightTheme() ? LIGHT_PALETTE : DARK_PALETTE;
-  let BG_COLOR = isLightTheme() ? LIGHT_BG : DARK_BG;
+  let lightThemeActive = isLightTheme();
+  let PALETTE = lightThemeActive ? LIGHT_PALETTE : DARK_PALETTE;
+  let BG_COLOR = lightThemeActive ? LIGHT_BG : DARK_BG;
   const LEVELS = PALETTE.length;
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hwCores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 4;
@@ -349,7 +354,8 @@
   function refreshThemePalette() {
     const light = isLightTheme();
     const nextBg = light ? LIGHT_BG : DARK_BG;
-    if (nextBg === BG_COLOR) return;
+    if (light === lightThemeActive && nextBg === BG_COLOR) return;
+    lightThemeActive = light;
     PALETTE = light ? LIGHT_PALETTE : DARK_PALETTE;
     BG_COLOR = nextBg;
     if (!atlas || gridCount === 0) return;
@@ -373,7 +379,8 @@
         );
       }
     }
-    if (!heroOffscreen) {
+    if (!heroOffscreen && !tabHidden) {
+      stopLoop();
       renderFrame(performance.now());
     }
   }
@@ -784,12 +791,14 @@
   if (themeObserver) {
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
+  window.addEventListener('phishora:themechange', refreshThemePalette);
 
   window.addEventListener('pagehide', () => {
     stopLoop();
     clearTimeout(resizeTimer);
     if (heroObserver) heroObserver.disconnect();
     if (themeObserver) themeObserver.disconnect();
+    window.removeEventListener('phishora:themechange', refreshThemePalette);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('visibilitychange', onVisChange);
   });

@@ -36,12 +36,12 @@
 }
 
 [data-theme="light"] {
-  --nav-bg: rgba(17, 29, 42, 0.84);
-  --nav-border: rgba(215, 244, 229, 0.28);
-  --nav-link: rgba(244, 253, 247, 0.95);
+  --nav-bg: rgba(0, 0, 0, 0.36);
+  --nav-border: rgba(255, 255, 255, 0.32);
+  --nav-link: rgba(244, 253, 247, 0.96);
   --nav-link-hover: #79D9A7;
-  --toggle-bg: rgba(255, 255, 255, 0.14);
-  --toggle-border: rgba(255, 255, 255, 0.42);
+  --toggle-bg: rgba(255, 255, 255, 0.16);
+  --toggle-border: rgba(255, 255, 255, 0.46);
   --toggle-icon: #ffffff;
 
   --wf-bg: #F3EACB;
@@ -183,6 +183,19 @@ html[data-theme="light"] body {
 
 .navbar.is-scrolled::before {
   opacity: 1;
+}
+
+[data-theme="light"] .navbar.is-scrolled {
+  backdrop-filter: url(#liquid-glass-filter) blur(5.5px) saturate(145%) brightness(0.94);
+  -webkit-backdrop-filter: blur(6px) saturate(140%) brightness(0.94);
+}
+
+[data-theme="light"] .navbar.is-scrolled::before {
+  opacity: 0.5;
+}
+
+[data-theme="light"] .navbar.is-scrolled .nav-links a {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
 .nav-logo {
@@ -355,24 +368,131 @@ html[data-theme="light"] body {
 }
 
 .theme-toggle svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  pointer-events: none;
 }
 
-[data-theme="dark"] .icon-sun {
-  display: block;
+.theme-toggle:active,
+.theme-toggle.is-pressing {
+  transform: scale(0.91);
 }
 
-[data-theme="dark"] .icon-moon {
-  display: none;
+.tm-orbit {
+  transform-origin: 12px 12px;
+  transition: transform 450ms cubic-bezier(0.32, 1.18, 0.36, 1);
 }
 
-[data-theme="light"] .icon-sun {
-  display: none;
+.tm-disc {
+  transform-origin: 12px 12px;
+  transition: transform 420ms cubic-bezier(0.32, 1.18, 0.36, 1);
 }
 
-[data-theme="light"] .icon-moon {
-  display: block;
+.tm-cutout {
+  transform-origin: 15.1px 8.9px;
+  transition: transform 390ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tm-ray {
+  transform-origin: 12px 12px;
+}
+
+.tm-star {
+  transform-origin: 18.2px 5.7px;
+}
+
+/* Dark mode resting: Crescent moon + crisp sparkle star, rays contracted */
+[data-theme="dark"] .tm-orbit {
+  transform: rotate(0deg);
+}
+
+[data-theme="dark"] .tm-disc {
+  transform: scale(1);
+}
+
+[data-theme="dark"] .tm-cutout {
+  transform: translate(0px, 0px) scale(1);
+}
+
+[data-theme="dark"] .tm-ray {
+  transform: scale(0.18);
+  opacity: 0;
+  transition:
+    transform 270ms cubic-bezier(0.42, 0, 0.85, 0.55) 0ms,
+    opacity 200ms ease 40ms;
+}
+
+[data-theme="dark"] .tm-star {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition:
+    opacity 230ms ease 180ms,
+    transform 320ms cubic-bezier(0.22, 1.32, 0.36, 1) 180ms;
+}
+
+.theme-toggle.is-morph-sparkle .tm-star {
+  animation: phStarSparkle 340ms cubic-bezier(0.22, 1.24, 0.36, 1) 150ms both;
+}
+
+.theme-toggle.is-eclipse-dim .tm-disc {
+  animation: phDiscEclipse 440ms cubic-bezier(0.32, 1.16, 0.38, 1) both;
+}
+
+@keyframes phDiscEclipse {
+  0% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes phStarSparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-36deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.24) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Light mode resting: Sun core + extended rays, star faded */
+[data-theme="light"] .tm-orbit {
+  transform: rotate(45deg);
+}
+
+[data-theme="light"] .tm-disc {
+  transform: scale(0.64);
+}
+
+[data-theme="light"] .tm-cutout {
+  transform: translate(11px, -11px) scale(0.25);
+}
+
+[data-theme="light"] .tm-ray {
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    transform 340ms cubic-bezier(0.26, 1.3, 0.42, 1) 110ms,
+    opacity 220ms ease 110ms;
+}
+
+[data-theme="light"] .tm-star {
+  opacity: 0;
+  transform: scale(0) rotate(-42deg);
+  transition:
+    opacity 160ms ease 0ms,
+    transform 190ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 }
 
 /* ==========================================================================
@@ -388,7 +508,7 @@ html[data-theme="light"] body {
 }
 
 [data-theme="light"] .hero {
-  background-color: #111D2A;
+  background-color: #F1F0E9;
 }
 
 #ascii-canvas {
@@ -464,27 +584,27 @@ html[data-theme="light"] body {
 }
 
 .line-green {
-  color: #20e86c;
+  color: #7CFC00;
   text-shadow:
-    0 0 18px rgba(32, 232, 108, 0.52),
-    0 0 36px rgba(32, 232, 108, 0.28),
-    0 2px 16px rgba(0, 0, 0, 0.75);
+    0 0 18px rgba(124, 252, 0, 0.48),
+    0 0 36px rgba(124, 252, 0, 0.24),
+    0 2px 16px rgba(0, 0, 0, 0.78);
 }
 
 [data-theme="light"] .line-white {
-  color: #FFFFFF;
-  text-shadow: 0 2px 18px rgba(8, 15, 24, 0.72);
+  color: #000000;
+  text-shadow: 0 1px 10px rgba(241, 240, 233, 0.72);
 }
 
 [data-theme="light"] .line-green {
-  color: #79D9A7;
+  color: #7CFC00;
   text-shadow:
-    0 0 18px rgba(121, 217, 167, 0.42),
-    0 2px 16px rgba(8, 15, 24, 0.72);
+    0 1px 2px rgba(0, 0, 0, 0.48),
+    0 0 12px rgba(124, 252, 0, 0.22);
 }
 
 [data-theme="light"] .line-green::after {
-  background: linear-gradient(90deg, transparent, rgba(121, 217, 167, 0.85), transparent);
+  background: linear-gradient(90deg, transparent, rgba(124, 252, 0, 0.9), transparent);
 }
 
 .headline-char {
@@ -1219,20 +1339,6 @@ html[data-theme="light"] body {
   overflow: hidden;
 }
 
-[data-theme="light"] .book-viewport::before {
-  content: "";
-  position: absolute;
-  inset: 6% 8% 4%;
-  background: radial-gradient(
-    ellipse 58% 50% at 50% 54%,
-    rgba(18, 28, 22, 0.085) 0%,
-    rgba(18, 28, 22, 0.035) 48%,
-    transparent 74%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
 .book-canvas {
   position: relative;
   z-index: 1;
@@ -1535,12 +1641,152 @@ html[data-theme="light"] body {
 }
 
 /* ==========================================================================
-   Theme Switch Circular Ripple Animation (GPU View Transition API)
+   Cinematic Eclipse Reveal Theme Transition (3-Layer GPU Compositor Eclipse)
    ========================================================================== */
+html.is-portal-transitioning .how-it-works,
+html.is-portal-transitioning .book-section,
+html.is-portal-transitioning .site-footer,
+html.is-portal-transitioning .footer-wordmark,
+html.is-portal-transitioning .wl-solid,
+html.is-portal-transitioning .wl-pixel,
+html.is-portal-transitioning .book-heading,
+html.is-portal-transitioning .hiw-title,
+html.is-portal-transitioning .note-icon,
+html.is-portal-transitioning .book-btn,
+html.is-portal-transitioning .book-indicator,
+html.is-portal-transitioning .navbar,
+html.is-portal-transitioning .navbar::before,
+html.is-portal-transitioning .nav-links a {
+  transition-duration: 0ms !important;
+}
+
+.eclipse-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eclipse-disc {
+  view-transition-name: eclipse-disc;
+  z-index: 9996;
+}
+
+.eclipse-halo {
+  view-transition-name: eclipse-halo;
+  z-index: 9997;
+}
+
+.eclipse-corona {
+  view-transition-name: eclipse-corona;
+  z-index: 9998;
+}
+
+/* Light -> Dark: Midnight celestial disc + emerald-blue-ivory eclipse corona + diffused halo */
+[data-portal-dir="to-dark"] .eclipse-disc {
+  background: radial-gradient(
+    circle at var(--px, 50%) var(--py, 50%),
+    rgba(2, 5, 10, 0.96) 0%,
+    rgba(4, 10, 18, 0.92) 48%,
+    rgba(7, 20, 32, 0.84) 78%,
+    rgba(12, 38, 44, 0.68) 100%
+  );
+}
+
+[data-portal-dir="to-dark"] .eclipse-halo {
+  background: conic-gradient(
+    from 215deg at var(--px, 50%) var(--py, 50%),
+    rgba(16, 185, 129, 0.34) 0deg,
+    rgba(56, 189, 248, 0.38) 68deg,
+    rgba(243, 234, 203, 0.16) 118deg,
+    rgba(11, 27, 45, 0.56) 190deg,
+    rgba(43, 217, 115, 0.36) 275deg,
+    rgba(14, 165, 233, 0.28) 325deg,
+    rgba(16, 185, 129, 0.34) 360deg
+  );
+}
+
+[data-portal-dir="to-dark"] .eclipse-corona {
+  background: conic-gradient(
+    from 35deg at var(--px, 50%) var(--py, 50%),
+    rgba(43, 217, 115, 0.72) 0deg,
+    rgba(186, 230, 253, 0.88) 46deg,
+    rgba(243, 234, 203, 0.76) 74deg,
+    rgba(56, 189, 248, 0.68) 132deg,
+    rgba(16, 185, 129, 0.44) 212deg,
+    rgba(56, 189, 248, 0.76) 292deg,
+    rgba(167, 243, 208, 0.82) 334deg,
+    rgba(43, 217, 115, 0.72) 360deg
+  );
+}
+
+/* Dark -> Light: Warm luminous celestial disc + ivory-emerald solar corona + atmospheric halo */
+[data-portal-dir="to-light"] .eclipse-disc {
+  background: radial-gradient(
+    circle at var(--px, 50%) var(--py, 50%),
+    rgba(255, 252, 240, 0.82) 0%,
+    rgba(243, 234, 203, 0.66) 54%,
+    rgba(211, 240, 224, 0.38) 84%,
+    rgba(121, 217, 167, 0.22) 100%
+  );
+}
+
+[data-portal-dir="to-light"] .eclipse-halo {
+  background: conic-gradient(
+    from 200deg at var(--px, 50%) var(--py, 50%),
+    rgba(243, 234, 203, 0.56) 0deg,
+    rgba(121, 217, 167, 0.34) 76deg,
+    rgba(255, 251, 235, 0.64) 152deg,
+    rgba(177, 232, 204, 0.28) 232deg,
+    rgba(243, 234, 203, 0.48) 304deg,
+    rgba(243, 234, 203, 0.56) 360deg
+  );
+}
+
+[data-portal-dir="to-light"] .eclipse-corona {
+  background: conic-gradient(
+    from 24deg at var(--px, 50%) var(--py, 50%),
+    rgba(255, 252, 240, 0.92) 0deg,
+    rgba(243, 234, 203, 0.86) 62deg,
+    rgba(121, 217, 167, 0.78) 128deg,
+    rgba(177, 232, 204, 0.64) 206deg,
+    rgba(243, 234, 203, 0.88) 288deg,
+    rgba(255, 255, 255, 0.94) 334deg,
+    rgba(255, 252, 240, 0.92) 360deg
+  );
+}
+
+/* Fallback non-ViewTransition expanding eclipse wave */
+.eclipse-fallback-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0;
+}
+
+::view-transition-group(root),
+::view-transition-group(eclipse-disc),
+::view-transition-group(eclipse-halo),
+::view-transition-group(eclipse-corona) {
+  animation: none;
+}
+
 ::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-new(root),
+::view-transition-old(eclipse-disc),
+::view-transition-new(eclipse-disc),
+::view-transition-old(eclipse-halo),
+::view-transition-new(eclipse-halo),
+::view-transition-old(eclipse-corona),
+::view-transition-new(eclipse-corona) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+::view-transition-group(root) {
+  z-index: 1;
 }
 
 ::view-transition-old(root) {
@@ -1548,22 +1794,27 @@ html[data-theme="light"] body {
 }
 
 ::view-transition-new(root) {
-  z-index: 9999;
+  z-index: 2;
 }
 
-.theme-toggle.is-spinning svg {
-  animation: themeIconSpin 520ms cubic-bezier(0.22, 1, 0.36, 1);
+::view-transition-group(eclipse-disc) {
+  z-index: 3;
 }
 
-@keyframes themeIconSpin {
-  0% {
-    transform: rotate(-180deg) scale(0.6);
-    opacity: 0.4;
-  }
-  100% {
-    transform: rotate(0deg) scale(1);
-    opacity: 1;
-  }
+::view-transition-group(eclipse-halo) {
+  z-index: 4;
+  filter: blur(10px);
+}
+
+::view-transition-group(eclipse-corona) {
+  z-index: 5;
+  filter: blur(0.6px);
+}
+
+::view-transition-old(eclipse-disc),
+::view-transition-old(eclipse-halo),
+::view-transition-old(eclipse-corona) {
+  display: none;
 }
 
 /* ==========================================================================
@@ -2015,5 +2266,14 @@ html[data-theme="light"] body {
   .note-title,
   .flow-line {
     transform: none !important;
+  }
+
+  .tm-orbit,
+  .tm-disc,
+  .tm-cutout,
+  .tm-ray,
+  .tm-star {
+    transition: opacity 150ms ease !important;
+    animation: none !important;
   }
 }

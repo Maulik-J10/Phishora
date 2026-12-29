@@ -565,10 +565,12 @@
 
     varying vec3 vNormal;
     varying vec2 vUV;
+    varying vec2 vWorldXY;
 
     void main() {
       vNormal = aNormal;
       vUV = aUV;
+      vWorldXY = aPos.xy;
       gl_Position = uVP * vec4(aPos, 1.0);
     }
   `;
@@ -578,16 +580,35 @@
 
     uniform vec3 uColor;
     uniform float uAlpha;
-    uniform float uStyle; // 0.0 board/spine, 2.0 elliptical desk shadow
+    uniform float uStyle; // 0.0 board/spine, 2.0 dynamic desk shadow
+    uniform vec4 uShadowBody;  // (minX, maxX, halfH, alpha)
+    uniform vec4 uShadowCover; // (covMinX, covMaxX, feather, covAlpha)
 
     varying vec3 vNormal;
     varying vec2 vUV;
+    varying vec2 vWorldXY;
+
+    float sdBox2D(vec2 p, vec2 b) {
+      vec2 d = abs(p) - b;
+      return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+    }
 
     void main() {
       if (uStyle > 1.5) {
-        vec2 p = (vUV - 0.5) * 2.0;
-        float d = dot(p, p);
-        float a = smoothstep(1.0, 0.12, d) * uAlpha;
+        vec2 bodyCenter = vec2((uShadowBody.x + uShadowBody.y) * 0.5 - 0.022, -0.020);
+        vec2 bodyHalf = vec2(max(0.01, (uShadowBody.y - uShadowBody.x) * 0.5 + 0.012), uShadowBody.z + 0.012);
+        float dBody = sdBox2D(vWorldXY - bodyCenter, bodyHalf);
+        float aBody = smoothstep(0.18, -0.02, dBody) * uShadowBody.w;
+
+        float aCover = 0.0;
+        if (uShadowCover.w > 0.002 && (uShadowCover.y - uShadowCover.x) > 0.01) {
+          vec2 covCenter = vec2((uShadowCover.x + uShadowCover.y) * 0.5 - 0.020, -0.026);
+          vec2 covHalf = vec2((uShadowCover.y - uShadowCover.x) * 0.5, uShadowBody.z + 0.010);
+          float dCover = sdBox2D(vWorldXY - covCenter, covHalf);
+          aCover = smoothstep(uShadowCover.z, -0.02, dCover) * uShadowCover.w;
+        }
+
+        float a = max(aBody, aCover);
         gl_FragColor = vec4(0.0, 0.0, 0.0, a);
         return;
       }
@@ -690,6 +711,8 @@
     uColor: gl.getUniformLocation(solidProg, 'uColor'),
     uAlpha: gl.getUniformLocation(solidProg, 'uAlpha'),
     uStyle: gl.getUniformLocation(solidProg, 'uStyle'),
+    uShadowBody: gl.getUniformLocation(solidProg, 'uShadowBody'),
+    uShadowCover: gl.getUniformLocation(solidProg, 'uShadowCover'),
   };
 
   // Safe attribute enabler across program switches (avoids orphaned enabled arrays or null VBO calls)
@@ -829,7 +852,7 @@
   const leftBoard = createStaticBox(-(PAGE_W + BOARD_PAD), -0.008, -PAGE_H * 0.5 - BOARD_PAD, PAGE_H * 0.5 + BOARD_PAD, -BOARD_THICK - 0.005, -0.005);
   const rightBoard = createStaticBox(0.008, PAGE_W + BOARD_PAD, -PAGE_H * 0.5 - BOARD_PAD, PAGE_H * 0.5 + BOARD_PAD, -BOARD_THICK - 0.005, -0.005);
   const spineBridge = createStaticBox(-0.026, 0.026, -PAGE_H * 0.5 - BOARD_PAD, PAGE_H * 0.5 + BOARD_PAD, -BOARD_THICK - 0.008, -0.005);
-  const deskShadow = createDeskQuad(-PAGE_W * 1.32, PAGE_W * 1.32, -PAGE_H * 0.68, PAGE_H * 0.68, -BOARD_THICK - 0.016);
+  const deskShadow = createDeskQuad(-PAGE_W * 1.38, PAGE_W * 1.38, -PAGE_H * 0.72, PAGE_H * 0.72, -BOARD_THICK - 0.016);
 
   // =========================================================================
   // Power-Of-Two Procedural Texture Atlas (Preserves All Content + Clean Fonts)
@@ -1444,23 +1467,92 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-    // 1. Solid hardcover boards, dark cloth spine, and desk ground shadow
+    // 1. Solid hardcover boards, dark cloth spine, and physically synchronized desk shadow
     gl.useProgram(solidProg);
     setEnabledAttribs([solidLoc.aPos, solidLoc.aNormal, solidLoc.aUV]);
     gl.uniformMatrix4fv(solidLoc.uVP, false, vpMat);
 
+    const boardOutW = PAGE_W + BOARD_PAD;
+    const bookHalfH = PAGE_H * 0.5 + BOARD_PAD;
+    const baseShadowAlpha = isConstrained ? 0.28 : 0.34;
+    let bodyMinX = -boardOutW;
+    let bodyMaxX = boardOutW;
+    let covMinX = 0.0;
+    let covMaxX = 0.0;
+    let covFeather = 0.18;
+    let covAlpha = 0.0;
+
+    if (effectiveSpread <= 0.0005) {
+      // Closed front cover sits strictly on right [0, +boardOutW] — zero shadow protruding left
+      bodyMinX = 0.0;
+      bodyMaxX = boardOutW;
+    } else if (effectiveSpread < 1.0) {
+      // Front cover rotating (alpha: 0 closed right -> PI open left): shadow tracks live cover angle
+      bodyMinX = 0.0;
+      bodyMaxX = boardOutW;
+      const alpha = Math.PI * effectiveSpread;
+      const sinA = Math.sin(alpha);
+      const cosA = Math.cos(alpha);
+      const projectedTip = boardOutW * cosA - boardOutW * 0.32 * sinA;
+      covMinX = Math.min(-0.22 * sinA, projectedTip);
+      covMaxX = Math.max(0.02, boardOutW * cosA) - 0.10 * sinA;
+      if (covMaxX <= covMinX + 0.02) covMaxX = covMinX + 0.04;
+      covFeather = 0.18 + 0.09 * sinA;
+      const settleRamp = Math.min(1.0, effectiveSpread * 6.0);
+      covAlpha = baseShadowAlpha * (1.0 - 0.34 * sinA) * settleRamp;
+    } else if (effectiveSpread >= LEAVES.length - 0.0005) {
+      // Closed back cover sits strictly on left [-boardOutW, 0] — zero shadow protruding right
+      bodyMinX = -boardOutW;
+      bodyMaxX = 0.0;
+    } else if (effectiveSpread > LEAVES.length - 1.0) {
+      // Back cover rotating (beta: 0 open right -> PI closed left): shadow tracks live cover angle
+      bodyMinX = -boardOutW;
+      bodyMaxX = 0.0;
+      const qBack = LEAVES.length - effectiveSpread; // 1 = open right, 0 = closed left
+      const beta = Math.PI * (1.0 - qBack);
+      const sinB = Math.sin(beta);
+      const cosB = Math.cos(beta);
+      const projectedTip = boardOutW * cosB - boardOutW * 0.24 * sinB;
+      covMaxX = Math.max(0.0, projectedTip);
+      covMinX = Math.min(-0.02, boardOutW * cosB) - 0.10 * sinB;
+      if (covMaxX <= covMinX + 0.02) covMaxX = covMinX + 0.04;
+      covFeather = 0.18 + 0.09 * sinB;
+      const openRamp = Math.min(1.0, qBack * 6.0);
+      covAlpha = baseShadowAlpha * (1.0 - 0.34 * sinB) * openRamp;
+    }
+
+    gl.uniform4f(solidLoc.uShadowBody, bodyMinX, bodyMaxX, bookHalfH, baseShadowAlpha);
+    gl.uniform4f(solidLoc.uShadowCover, covMinX, covMaxX, covFeather, covAlpha);
+
     gl.depthMask(false);
-    drawSolidMesh(deskShadow, 0, 0, 0, isConstrained ? 0.40 : 0.52, 2.0);
+    drawSolidMesh(deskShadow, 0, 0, 0, baseShadowAlpha, 2.0);
     gl.depthMask(true);
 
-    if (effectiveSpread > 0.01) {
-      drawSolidMesh(leftBoard, 0.022, 0.062, 0.036, 1.0, 0.0);
+    // Draw resting left/right outer boards only when that cover side is actually down on the desk
+    const leftBoardAlpha = effectiveSpread >= 1.0
+      ? 1.0
+      : effectiveSpread > 0.90
+        ? (effectiveSpread - 0.90) / 0.10
+        : 0.0;
+    const rightBoardAlpha = effectiveSpread <= LEAVES.length - 1.0
+      ? 1.0
+      : effectiveSpread < LEAVES.length - 0.90
+        ? (LEAVES.length - 0.90 - effectiveSpread) / 0.10
+        : 0.0;
+    const spineOpenAlpha = effectiveSpread <= 0.12
+      ? 0.0
+      : effectiveSpread >= LEAVES.length - 0.12
+        ? 0.0
+        : Math.min(1.0, (effectiveSpread - 0.12) / 0.45, (LEAVES.length - 0.12 - effectiveSpread) / 0.45);
+
+    if (leftBoardAlpha > 0.005) {
+      drawSolidMesh(leftBoard, 0.022, 0.062, 0.036, leftBoardAlpha, 0.0);
     }
-    if (effectiveSpread < LEAVES.length - 0.01) {
-      drawSolidMesh(rightBoard, 0.022, 0.062, 0.036, 1.0, 0.0);
+    if (rightBoardAlpha > 0.005) {
+      drawSolidMesh(rightBoard, 0.022, 0.062, 0.036, rightBoardAlpha, 0.0);
     }
-    if (effectiveSpread > 0.01 && effectiveSpread < LEAVES.length - 0.01) {
-      drawSolidMesh(spineBridge, 0.016, 0.048, 0.028, 1.0, 0.0);
+    if (spineOpenAlpha > 0.005) {
+      drawSolidMesh(spineBridge, 0.016, 0.048, 0.028, spineOpenAlpha, 0.0);
     }
 
     // 2. Curved 3D left & right paper-stack blocks (only drawn when paper leaves sit on that side)

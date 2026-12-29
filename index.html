@@ -28,15 +28,29 @@
 
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme"
       aria-pressed="false">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path
-          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      <svg class="theme-toggle-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <mask id="theme-moon-mask">
+            <rect x="-8" y="-8" width="40" height="40" fill="#ffffff" />
+            <circle class="tm-cutout" cx="15.1" cy="8.9" r="5.9" fill="#000000" />
+          </mask>
+        </defs>
+        <g class="tm-orbit">
+          <g class="tm-rays" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <g transform="rotate(0 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+            <g transform="rotate(45 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+            <g transform="rotate(90 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+            <g transform="rotate(135 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+            <g transform="rotate(180 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+            <g transform="rotate(225 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+            <g transform="rotate(270 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+            <g transform="rotate(315 12 12)"><line class="tm-ray" x1="12" y1="2.3" x2="12" y2="4.9" /></g>
+          </g>
+          <circle class="tm-disc" cx="12" cy="12" r="6.6" fill="currentColor" mask="url(#theme-moon-mask)" />
+          <path class="tm-star"
+            d="M18.2 3.9L18.66 5.24L20 5.7L18.66 6.16L18.2 7.5L17.74 6.16L16.4 5.7L17.74 5.24Z"
+            fill="currentColor" />
+        </g>
       </svg>
     </button>
   </header>

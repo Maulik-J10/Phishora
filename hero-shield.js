@@ -87,18 +87,18 @@
     '#ffffff', // 8: dark-mode shield steady alias
   ];
   const LIGHT_PALETTE = [
-    '#25804F', // 0: Emerald Green moving ambient ASCII
-    '#25804F', // 1: Emerald Green moving ambient ASCII
-    '#25804F', // 2: Emerald Green moving ambient ASCII
-    '#25804F', // 3: Emerald Green moving ambient ASCII
-    '#000000', // 4: Pitch Black early-flight shield
-    '#000000', // 5: Pitch Black mid-flight shield
-    '#000000', // 6: Pitch Black settled shield
-    '#000000', // 7: Pitch Black shield steady alias
-    '#000000', // 8: Pitch Black shield steady alias
+    '#176D4C', // 0: Deep emerald green moving ambient ASCII
+    '#176D4C', // 1: Deep emerald green moving ambient ASCII
+    '#176D4C', // 2: Deep emerald green moving ambient ASCII
+    '#176D4C', // 3: Deep emerald green moving ambient ASCII
+    '#FFFFFF', // 4: Pure white early-flight shield
+    '#FFFFFF', // 5: Pure white mid-flight shield
+    '#FFFFFF', // 6: Pure white transparent settled shield
+    '#FFFFFF', // 7: Pure white settled shield (opaque BG backing)
+    '#FFFFFF', // 8: Pure white shield steady alias
   ];
   const DARK_BG = '#000000';
-  const LIGHT_BG = '#F1F0E9';
+  const LIGHT_BG = '#C9DCEC';
 
   function isLightTheme() {
     return document.documentElement && document.documentElement.getAttribute('data-theme') === 'light';
@@ -293,6 +293,10 @@
     actx.clearRect(0, 0, atlas.width, atlas.height);
     actx.fillStyle = BG_COLOR;
     actx.fillRect(0, 0, atlas.width, pCellH * 4);
+    if (lightThemeActive && LEVELS > 7) {
+      // Settled light-mode shield cells use opaque BG_COLOR backing so #000000 shield glyphs never double-print over background ASCII
+      actx.fillRect(0, pCellH * 7, atlas.width, pCellH);
+    }
     actx.font = `600 ${Math.round(fontSize * dpr)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
     actx.textAlign = 'center';
     actx.textBaseline = 'middle';
@@ -665,10 +669,11 @@
         }
 
         if (pSettled[i]) {
+          const settledRow = lightThemeActive ? 7 : 6;
           ctx.drawImage(
             atlas,
             pChar[i] * pCellW,
-            6 * pCellH,
+            settledRow * pCellH,
             pCellW,
             pCellH,
             (pTargetX[i] - halfPCellW) | 0,
